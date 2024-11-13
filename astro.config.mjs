@@ -4,13 +4,19 @@ import tailwind from '@astrojs/tailwind';
 import alpinejs from '@astrojs/alpinejs';
 import htmx from 'astro-htmx';
 import node from '@astrojs/node';
-import app from './src/integrations/client-app';
+// import app from './src/integrations/client-app';
 
 import preact from '@astrojs/preact';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), alpinejs(), htmx(), app(), preact()],
+  integrations: [
+    tailwind(), alpinejs(), htmx(),
+    preact({
+      compat: true,
+      devtools: true,
+      include: ['**/preact/*'],
+    })],
   output: 'server',
   adapter: node({
     mode: 'standalone'

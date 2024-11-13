@@ -6,6 +6,7 @@ const { title } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,33 +16,23 @@ const { title } = Astro.props;
     <link rel="stylesheet" href="start.css">
 </head>
 
+<script>
+	import Alpine from 'alpinejs';
+
+	console.log(" LOAD THIS SHIT!")
+	Alpine.data("app",()=>({
+		core:{},
+		data: "HELLO WORLD"
+	}))
+	// Initialize store
+	Alpine.store('app', {
+		count:0
+		}
+	);
+</script>
+
 <body x-data="app">
-    <ul class="menu">
-      <li><a hx-get="/products" hx-target="#content">Products</a></li>
-      <li><a hx-get="/users" hx-target="#content">Users</a></li>
-      <li><a hx-get="/settings" hx-target="#content">Settings</a></li>
-    </ul>
-
-	<div class="bg-gray-800 h-screen">
-		<main >
-			<slot></slot>
-		</main>
-	</div>
-
-	<script >
-		import Alpine from 'alpinejs';
-	
-		console.log(" LOAD THIS SHIT!")
-		Alpine.data("app",()=>({
-			core:{},
-			data: "HELLO WORLD"
-		}))
-		// Initialize store
-		Alpine.store('app', {
-			count:0
-			}
-		);
-	</script>
-
+	<slot></slot>
 </body>
+
 </html>

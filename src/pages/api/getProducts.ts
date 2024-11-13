@@ -28,6 +28,7 @@ interface Props {
     name: string;
     desc: string[];
     prices: [number];
+    children: Props[]
 }
 
 // Function to generate a random string
@@ -52,6 +53,7 @@ export function generateRandomProducts(count: number): Props[] {
                 getRandomString(30), // Another random description string of length 30
             ],
             prices: [parseFloat((Math.random() * 100).toFixed(2))], // Random price between 0 and 100
+            children:[]
         };
         products.push(product);
     }
