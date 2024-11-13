@@ -1,0 +1,61 @@
+<div x-data="getContext()" class="flex h-screen overflow-hidden">
+    <div
+        :style="{ width: leftWidth }"
+        class="
+            bg-gradient-to-r
+            from-blue-500
+            to-indigo-600
+            text-white
+            p-8
+            transition-all
+            duration-300
+            ease-in-out
+            flex flex-col justify-top items-start">
+        <slot name="A"></slot>
+    </div>
+
+    <div class="w-1 cursor-col-resize bg-gray-300" @mousedown="startResize"></div>
+
+    <div :style="{ width: rightWidth }" class="bg-gradient-to-l from-green-500 to-teal-600 text-white p-8 transition-all duration-300 ease-in-out flex flex-col justify-center items-start">
+        <slot name="B"></slot>
+    </div>
+</div>
+
+<script is:inline>
+    console.log("SPLIT!")
+    function getContext(){
+        const data = {
+            leftWidth: '20%', // Initial width of the left panel
+            rightWidth: '80%', // Initial width of the right panel
+            count:0,
+            startResize(event) {
+                this.isResizing = true;
+                this.count = 10
+                document.addEventListener('mousemove', this.resize.bind(this));
+                document.addEventListener('mouseup', this.stopResize.bind(this));
+            },
+            resize(event) {
+                console.log("resize", this.isResizing)
+                if (!this.isResizing) return;
+                this.count++
+                const container = event.target.parentElement;
+                const totalWidth = container.offsetWidth;
+                const leftPanel = event.target.previousElementSibling;
+                const newLeftWidth = ((event.clientX - container.getBoundingClientRect().left) / totalWidth) * 100;
+
+                this.leftWidth = `${newLeftWidth}%`;
+                this.rightWidth = `${100 - newLeftWidth}%`;
+                console.log(this.leftWidth)
+            },
+            stopResize() {
+                this.isResizing = false;
+                document.removeEventListener('mousemove', this.resize.bind(this));
+                document.removeEventListener('mouseup', this.stopResize.bind(this));
+            }
+        }
+        console.log(data )
+        return data
+    }
+
+
+</script>
