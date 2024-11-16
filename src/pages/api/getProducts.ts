@@ -2,20 +2,17 @@
 import type { APIRoute } from 'astro';
 // import Product from '../components/Product.astro';
 
-const randomProducts = generateRandomProducts(5000);
-export const POST: APIRoute = async (_) => {
+const randomProducts = generateRandomProducts(1000);
+export const GET: APIRoute = async (_) => {
     // You can process any data sent in the request here if needed
-    const desc = ["Feuerzeug", "lighter"]
 
-    const props = {
-        name:"feuerzeug",
-        desc
-    }
+    const   products = randomProducts
 
     // Render the Astro component with props
     // const html = await Product.render(props);
 
     // Return a response with HTML content
+    console.log("randomProducts", randomProducts)
     return new Response(
         JSON.stringify({data:randomProducts}),
         { status: 200, headers: { 'Content-Type': 'application/json' } }
@@ -25,6 +22,7 @@ export const POST: APIRoute = async (_) => {
 
 // Define the Props interface
 interface Props {
+    id:string;
     name: string;
     desc: string[];
     prices: [number];
@@ -44,10 +42,11 @@ function getRandomString(length: number): string {
 // Function to generate random products
 export function generateRandomProducts(count: number): Props[] {
     const products: Props[] = [];
-
     for (let i = 0; i < count; i++) {
+        const name = getRandomString(10)
         const product: Props = {
-            name: getRandomString(10), // Random name of length 10
+            id: name+(i+1).toString(),
+            name, // Random name of length 10
             desc: [
                 getRandomString(20), // Random description string of length 20
                 getRandomString(30), // Another random description string of length 30

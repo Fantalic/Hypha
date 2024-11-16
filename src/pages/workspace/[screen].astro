@@ -1,0 +1,32 @@
+---
+import TreeNode from "../../components/preact/TreeNode";
+import Table from "../../components/Table.astro";
+
+import {generateRandomProducts} from "../../utils.ts";
+
+// export const partial = true;
+
+const { screen } = Astro.params;
+
+const rootNode={
+        id: "1",
+        name: "Root",
+        children: generateRandomProducts(500),
+        desc: ["Root node"],
+        prices: [0],
+    }
+---
+
+<h1>Current Screen: {screen}</h1>
+<p>You are viewing the screen: <strong>{screen}</strong></p>
+
+{
+    screen === 'tree' && (
+        <TreeNode x-show="screen==='tree'" client:load node={rootNode}/>
+    )
+}
+{
+    screen === 'table' && (
+        <Table node={rootNode}> </Table>
+    )
+}

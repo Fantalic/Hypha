@@ -1,0 +1,99 @@
+---
+// const { nodeitem } = Astro.props;
+// `()=> {nodeitem: ${JSON.stringify(nodeitem) }}`
+---
+
+<!-- <div hx-target="this" hx-ext="alpinhxe-morph" -swap="morph">
+    <div x-data="{ count: 0, replaced: false,
+                   message: 'Change me, then press the button!' }">
+        <input type="text" x-model="message">
+        <div x-text="count"></div>
+        <button x-bind:style="replaced && {'backgroundColor': '#fecaca'}"
+                x-on:click="replaced = true; count++"
+                hx-get="/swap">
+          Morph
+        </button>
+    </div>
+</div> -->
+<div
+    class="flex flex-col"
+    hx-target="#table-content"
+    hx-ext="alpinhxe-morph"
+    -swap="morph"
+>
+    <div
+        class=" overflow-x-auto "
+        x-data="context"
+        @tree-on-select.window="onSelect"
+    >
+        <div class="align-middle inline-block min-w-full shadow overflow-hidden sm:rounded-lg border-b border-gray-200">
+            <table class="min-w-full" id="data-container" >
+                <thead>
+                    <tr>
+                        <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                        <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                        <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                        <th class="px-6 py-3 border-b border-gray-200 bg-gray-50"></th>
+                    </tr>
+                </thead>
+
+                <button
+                    hx-get="/table/children?id=1"
+                >LOAD</button>
+                <tbody id="table-content" class="bg-white"  >
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script is:inline  >
+
+    // Alpine.morph(el, newHtml, {
+    //     updating(el, toEl, childrenOnly, skip) {
+    //         console.log(".....")
+    //     },
+
+    //     updated(el, toEl) {
+    //         console.log(".....")
+    //     },
+
+    //     removing(el, skip) {
+    //         console.log(".....")
+    //     },
+
+    //     removed(el) {
+    //         console.log(".....")
+    //     },
+
+    //     adding(el, skip) {
+    //         console.log(".....")
+    //     },
+
+    //     added(el) {
+    //         console.log(".....")
+    //     },
+
+    //     key(el) {
+    //         // By default Alpine uses the `key=""` HTML attribute.
+    //         return el.id
+    //     },
+
+    //     lookahead: true, // Default: false
+    // })
+    Alpine.data('context',()=>({
+        noditem: {children:[]},
+        // onSelect(e){
+        //     console.log("event ",e )
+        //     context.noditem = e.detail.selectedNode
+        //     AlpineTest.nextTick(()=>{
+
+        //     })
+        // },
+        // updateData(data){
+        //     console.log("RES")
+        //     console.log(data)
+        // }
+    }))
+</script>

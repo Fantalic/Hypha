@@ -1,87 +1,64 @@
 ---
-import SplitScreen from '../components/SplitScreen.astro';
-import TreeNode from '../components/preact/TreeNode';
-// import Application  from '../components/preact/Tree';
 
-import { generateRandomProducts } from './api/getProducts';
-
-const rootNode = {
-    id:"0",
-    name:"root",
-    desc:["root"],
-    prices:[0],
-    children: generateRandomProducts(10)
-}
 ---
 
-<SplitScreen >
-        <!-- <Products/> -->
-    <div slot="A" class="h-full">
-        <ul>
-            <TreeNode node={rootNode} client:visible></div>
-        </ul>
+<!-- <div hx-target="this" hx-ext="alpinhxe-morph" -swap="morph">
+    <div x-data="{ count: 0, replaced: false,
+                   message: 'Change me, then press the button!' }">
+        <input type="text" x-model="message">
+        <div x-text="count"></div>
+        <button x-bind:style="replaced && {'backgroundColor': '#fecaca'}"
+                x-on:click="replaced = true; count++"
+                hx-get="/swap">
+          Morph
+        </button>
     </div>
-    <div slot="B"  class="h-full">TEST2 sdas TEST2</div>
-</SplitScreen>
+</div> -->
 
+<div
+    class="h-full w-full flex flex-row  "
+    x-init="$nextTick(() => { show=true })"
+    x-data="context"
+    x-split
+>
+    <template x-for="(screen, idx) in $store.workspace.screens">
+        <div
+            id="'splitscreen'+idx"
+            :class="`screen-${idx+1}`"
+        >
+            <div
+                x-bind:hx-get="'/workspace/'+screen"
+                hx-swap="innerHTML"
+                x-bind:hx-trigger="'load'"
+            >
+                Hallo
+            </div>
+        </div>
+    </template>
+</div>
+<script  is:inline>
+    function init(){
+        console.log("init data")
+
+    }
+    Alpine.data("context", () => ({
+        initialized: false,
+        show:false
+    }))
+</script>
 <style>
-    .scrollable-tree-view {
-    overflow-y: auto; /* Enable vertical scrolling */
-    padding-right: 10px; /* Space for scrollbar */
-}
+    .screen{
+        @apply w-full
+    }
+    .screen-1{
+        @apply screen bg-gradient-to-r from-blue-500 to-indigo-600 text-white
+    }
+    .screen-2{
+        @apply screen bg-gradient-to-t  from-purple-800 to-pink-800 text-white
+    }
+    .screen-3{
+        @apply screen bg-gradient-to-l from-green-500 to-teal-600 text-white
+    }
 
-.tree-view {
-    list-style-type: none;
-    /* padding-left: 20px; */
-    /* overflow-y: scroll; */
-}
 
-.tree-item {
-    margin-bottom: 10px;
-    border-left: 2px solid #4A90E2; /* Blue line for tree view */
-    padding-left: 10px;
-}
-
-.product-name {
-    font-weight: bold;
-    font-size: 1.2em;
-}
-
-.description-list {
-    list-style-type: circle; /* Circle bullets for descriptions */
-    margin-left: 20px;
-}
-
-.description-item {
-    color: #555; /* Grey color for descriptions */
-}
-
-.price {
-    font-size: 1em;
-    color: #4A90E2; /* Blue color for price */
-}
-
-* Custom Scrollbar Styles */
-.scrollable-tree-view::-webkit-scrollbar {
-    width: 8px; /* Width of the scrollbar */
-}
-
-.scrollable-tree-view::-webkit-scrollbar-track {
-    background: #f1f1f1; /* Background of the scrollbar track */
-}
-
-.scrollable-tree-view::-webkit-scrollbar-thumb {
-    background-color: #4A90E2; /* Color of the scrollbar thumb */
-    border-radius: 10px; /* Rounded corners for the thumb */
-}
-
-.scrollable-tree-view::-webkit-scrollbar-thumb:hover {
-    background-color: #357ABD; /* Darker color on hover */
-}
-
-/* For Firefox */
-.scrollable-tree-view {
-    scrollbar-width: thin; /* Thin scrollbar */
-    scrollbar-color: #4A90E2 #f1f1f1; /* Thumb and track colors */
-}
-</style>../components/preact/TreeNode../components/preact/TreeNode
+</style>

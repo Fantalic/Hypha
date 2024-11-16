@@ -3,14 +3,48 @@ import Layout from '../layouts/Layout.astro'
 ---
 
 <Layout  title="HTMX - ASTRO TEST">
-<main class="text-white bg-gray-800 h-screen">
+<main class="text-white bg-gray-800 h-screen w-screen">
     <ul class="menu">
         <li><a hx-get="/dashboard" hx-target="#content">Dashboard</a></li>
         <li><a hx-get="/workspace" hx-target="#content">Workspace</a></li>
         <li><a hx-get="/tools" hx-target="#content">Tools</a></li>
         <li><a hx-get="/settings" hx-target="#content">Settings</a></li>
     </ul>
-
-    <div id="content" class="h-full"></div>
+    <div id="content" class="h-full w-full">
+    </div>
 </main>
 </Layout>
+<script>
+	import Alpine from 'alpinejs';
+    import morph from '@alpinejs/morph'
+    import { split } from '../integrations/directives/split';
+    import { get } from '../integrations/directives/get';
+
+    Alpine.plugin(morph)
+	// Initialize store
+	Alpine.store('app', {
+		init() {
+			console.log("init store")
+        }
+    })
+
+    Alpine.store('workspace', {
+        screens:['tree','table'] //'detail'
+    })
+
+    let tempData = 0
+
+    Alpine.directive('props',((el, {}, { cleanup })=>{
+        console.log("set props!!!")
+        console.log(el)
+        tempData++
+        console.log(tempData)
+        cleanup(() => {
+            // window.removeEventListener('click', ()=>{})
+        })
+    }))
+
+    Alpine.directive('split',split)
+    Alpine.directive('get',get)
+
+</script>
