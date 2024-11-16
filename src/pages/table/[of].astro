@@ -17,7 +17,7 @@ const children = generateRandomProducts( Math.random()*1000)
 <!-- x-data="item" x-init={`register('${child.id}')`}  -->
 {
     children.map((child,idx)=>(
-        <tr>
+        <tr x-data="{ shown: false }" x-intersect="shown = true" x-show="shown" x-transition>
             <td
                 class="px-6 py-4 whitespace-no-wrap border-b border-gray-200"
             >
