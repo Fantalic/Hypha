@@ -38,4 +38,7 @@
   - Created `src/pages/pizza-maker.astro` island page with `client:only="vue"`
   - Router auto-detects hash/history mode based on `PUBLIC_ASTRO` env
   - Both dev modes verified: `npm run vue:dev pizza-maker` and `npm run dev`
+  - Standalone dev script fixed for cross-platform (Windows/Unix)
+  - Added menu entry in sidebar → "Pizza Maker" under OTHERS section, links to `/pizza-maker`
+  - Pizza maker page uses full TailAdmin layout (sidebar + header + content area)
   - Installed dependencies: `pinia`, `vue-router@4`, `bootstrap@5`, `sass-embedded`

@@ -19,6 +19,7 @@ console.log(`  Directory: ${appDir}`)
 const vite = spawn('npx', ['vite', appDir, '--open', '--host'], {
   cwd: root,
   stdio: 'inherit',
+  shell: true,
 })
 
 process.on('SIGINT', () => {

@@ -3,7 +3,23 @@ import Layout from "../layouts/Layout.astro"
 import PizzaMakerApp from "../vue-apps/pizza-maker/AstroWrapper.vue"
 ---
 <Layout title="Pizza Maker">
-  <main class="min-h-screen">
-    <PizzaMakerApp client:only="vue" />
-  </main>
+  <div
+    x-data="{ page: 'pizza-maker', 'loaded': true, 'darkMode': true, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
+    x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));$watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
+    :class="{'dark text-bodydark bg-boxdark-2': darkMode === true}"
+  >
+    <!-- ===== Page Wrapper Start ===== -->
+    <div class="flex h-screen overflow-hidden">
+      <include src="./partials/sidebar.html"></include>
+
+      <div class="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
+        <include src="./partials/header.html" />
+
+        <main>
+          <PizzaMakerApp client:only="vue" />
+        </main>
+      </div>
+    </div>
+  </div>
 </Layout>
+
