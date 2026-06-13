@@ -53,4 +53,14 @@
   - Gutted `index.js` — removed Alpine, persist, CSS imports
   - Added perf instrumentation: server meta tag, Alpine init timing, `/api/hello` endpoint
   - **Build OOM diagnosis:** `astro check` before `astro build` was cause, not our changes
-  - Prod timing: ~9.5s round-trip (vs 22s dev); main bottleneck is 739KB Alpine + 231KB CSS + 2.1MB fonts
+  - Prod timing: ~9.5s round-trip (vs 22s dev)
+
+### 8. Performance Phase 2/3 — Remove dead Alpine code + Prune fonts + Fix build script
+- **Task:** Consolidate Alpine registrations, remove unused font weights, fix build OOM
+- **Done:**
+  - Removed dead Alpine import + unused `init()` function from `src/components/TableTreeNode.astro`
+  - Fixed build script: split `astro check` out of `build` into separate `check` script — prevents OOM during builds
+  - Pruned Satoshi fonts from 10 weights (30 font files, ~2.1MB) to 3 weights (6 files, ~175KB): Regular 400, Medium 500, Bold 700
+  - Removed unused Light (300), Light Italic, Italic (400), Medium Italic, Bold Italic, Black (900), Black Italic
+  - Removed .ttf references (woff2 + woff covers all modern browsers)
+  - Build verified: `npm run build` completes in 6.33s with 4GB heap

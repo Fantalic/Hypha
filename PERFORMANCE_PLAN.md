@@ -28,9 +28,10 @@ Alpine imported in 5+ separate `<script>` blocks (Layout, index.js, Table, Table
 - Remove `import * as comp` from profile, pizza-maker, signin, signup, settings
 - Keep `import * as comp` on index.astro (it uses charts + map)
 
-### Phase 2 — Consolidate Alpine registrations
-- Remove redundant `import Alpine` from component-level `<script>` blocks
-- Use `window.Alpine` (provided by @astrojs/alpinejs) or share via single module
+### Phase 2 — Consolidate Alpine registrations ✅
+- Removed dead Alpine import + unused `init()` from `TableTreeNode.astro`
+- Still pending: consolidate `Alpine.data()` calls into Layout or shared module (marginal benefit, low priority)
 
-### Phase 3 — Prune fonts
-- Strip `satoshi.css` to only weights actually used (Light 300, Regular 400, Bold 700, Black 900 likely; remove unused)
+### Phase 3 — Prune fonts ✅
+- Reduced from 10 weights (30 files, ~2.1MB) to 3 weights (6 files, ~175KB): Regular 400, Medium 500, Bold 700
+- Removed .ttf references (woff2 + woff only)
