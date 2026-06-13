@@ -42,3 +42,15 @@
   - Added menu entry in sidebar → "Pizza Maker" under OTHERS section, links to `/pizza-maker`
   - Pizza maker page uses full TailAdmin layout (sidebar + header + content area)
   - Installed dependencies: `pinia`, `vue-router@4`, `bootstrap@5`, `sass-embedded`
+
+### 7. Performance Phase 1 — Remove per-page JS/CSS Bloat + Alpine Flash Prevention
+- **Task:** Optimize page load performance by removing unnecessary JS/CSS, preventing Alpine flash, adding timing instrumentation
+- **Done:**
+  - Removed inline preloader from `src/pages/index.astro`
+  - Added global `[x-cloak]` CSS in Layout.astro + `x-cloak` on all 19 `x-show` elements
+  - Moved TailAdmin CSS + `@alpinejs/persist` from per-page `index.js` to Layout.astro
+  - Removed `import * as comp` from 5 non-dashboard pages
+  - Gutted `index.js` — removed Alpine, persist, CSS imports
+  - Added perf instrumentation: server meta tag, Alpine init timing, `/api/hello` endpoint
+  - **Build OOM diagnosis:** `astro check` before `astro build` was cause, not our changes
+  - Prod timing: ~9.5s round-trip (vs 22s dev); main bottleneck is 739KB Alpine + 231KB CSS + 2.1MB fonts
