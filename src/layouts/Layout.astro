@@ -27,6 +27,11 @@ const serverStart = Date.now();
     import "../components/js/css/satoshi.css";
     import "../components/js/css/style.css";
     import { stream, streamTrigger } from "../integrations/directives/stream";
+    import { initMotherApp } from "../mother/alpine";
+
+    document.addEventListener('alpine:init', () => {
+      initMotherApp(Alpine);
+    });
 
     document.addEventListener('alpine:initialized', async () => {
         const clientMs = (performance.now() - window.__perfStart).toFixed(1);

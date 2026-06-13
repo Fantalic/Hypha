@@ -16,7 +16,7 @@ export default defineConfig({
     preact({
       compat: true,
       // devtools: true,
-      include: ['**/preact/*'],
+      include: ['**/preact/*', '**/mother/*.tsx'],
     }),
     vue({
       // devtools: true,
