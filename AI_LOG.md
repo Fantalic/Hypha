@@ -13,3 +13,7 @@
 ### 3. Workflow Rules
 - **Task:** Set up commit prefix [AI], create AGENTS.md with rules, log tasks in AI_LOG.md
 - **Done:** AGENTS.md created, commit convention established, this log created
+
+### 4. Cleanup Phase 2 — Remove Dead client-side Code
+- **Task:** Check the project organization and remove unused code
+- **Done:** Analyzed `src/client-side/` — confirmed entirely dead (no external imports, broken internal imports). Deleted the whole directory.
