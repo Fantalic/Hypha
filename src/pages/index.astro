@@ -6,21 +6,10 @@ import Table2 from '../components/Table2.astro'
 <Layout title="vue-tailwind-admin-dashboard-main">
   <div
     id="page-body"
-    x-data="{ page: 'ecommerce', 'loading': true, 'darkMode': true, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
+    x-data="{ page: 'ecommerce', darkMode: true, stickyMenu: false, sidebarToggle: false, scrollTop: false }"
     x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));$watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
     :class="{'dark text-bodydark bg-boxdark-2': darkMode === true}"
 >
-    <!-- ===== Preloader Start ===== -->
-    <div
-      x-show="loading"
-      x-init="window.addEventListener('DOMContentLoaded', ()=> loading=false )"
-      class="fixed left-0 top-0 z-999999 flex h-screen w-screen items-center justify-center bg-white dark:bg-black"
-    >
-      <div
-        class="h-16 w-16 animate-spin rounded-full border-4 border-solid border-primary border-t-transparent"
-      ></div>
-    </div>
-    <!-- ===== Preloader End ===== -->
 
     <!-- ===== Page Wrapper Start ===== -->
     <div class="flex h-screen overflow-hidden">
@@ -802,7 +791,7 @@ import Table2 from '../components/Table2.astro'
 
                   <!-- Dropdown Start -->
                   <div
-                    x-show="dropdownOpen"
+                    x-show="dropdownOpen" x-cloak
                     class="absolute -right-27 mt-2.5 flex h-90 w-75 flex-col rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark sm:right-0 sm:w-80"
                   >
                     <div class="px-4.5 py-3">
@@ -928,7 +917,7 @@ import Table2 from '../components/Table2.astro'
 
                   <!-- Dropdown Start -->
                   <div
-                    x-show="dropdownOpen"
+                    x-show="dropdownOpen" x-cloak
                     class="absolute -right-16 mt-2.5 flex h-90 w-75 flex-col rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark sm:right-0 sm:w-80"
                   >
                     <div class="px-4.5 py-3">
@@ -1075,7 +1064,7 @@ import Table2 from '../components/Table2.astro'
 
                 <!-- Dropdown Start -->
                 <div
-                  x-show="dropdownOpen"
+                  x-show="dropdownOpen" x-cloak
                   class="absolute right-0 mt-4 flex w-62.5 flex-col rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark"
                 >
                   <ul

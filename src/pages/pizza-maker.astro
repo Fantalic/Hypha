@@ -1,25 +1,38 @@
 ---
 import Layout from "../layouts/Layout.astro"
-import PizzaMakerApp from "../vue-apps/pizza-maker/AstroWrapper.vue"
+import Sidebar from "../components/Sidebar.astro"
+import Header from "../components/Header.astro"
 ---
 <Layout title="Pizza Maker">
   <div
-    x-data="{ page: 'pizza-maker', 'loaded': true, 'darkMode': true, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
+    x-data="{ page: 'pizza-maker', darkMode: true, stickyMenu: false, sidebarToggle: false, scrollTop: false }"
     x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));$watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
     :class="{'dark text-bodydark bg-boxdark-2': darkMode === true}"
   >
     <!-- ===== Page Wrapper Start ===== -->
     <div class="flex h-screen overflow-hidden">
-      <include src="./partials/sidebar.html"></include>
+      <Sidebar />
 
       <div class="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
-        <include src="./partials/header.html" />
+        <Header />
 
         <main>
-          <PizzaMakerApp client:only="vue" />
+          <div id="pizza-maker-root"></div>
         </main>
       </div>
     </div>
   </div>
 </Layout>
+
+<script>
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import PizzaApp from '../vue-apps/pizza-maker/App.vue'
+import router from '../vue-apps/pizza-maker/router'
+
+const app = createApp(PizzaApp)
+app.use(createPinia())
+app.use(router)
+app.mount('#pizza-maker-root')
+</script>
 

@@ -1,20 +1,12 @@
 import "./jsvectormap.css";
 import "flatpickr/dist/flatpickr.min.css";
-import "./css/satoshi.css";
-import "./css/style.css";
 
-import Alpine from "alpinejs";
-import persist from "@alpinejs/persist";
 import flatpickr from "flatpickr";
 import chart01 from "./components/chart-01";
 import chart02 from "./components/chart-02";
 import chart03 from "./components/chart-03";
 import chart04 from "./components/chart-04";
 import map01 from "./components/map-01";
-
-Alpine.plugin(persist);
-// window.Alpine = Alpine;
-// Alpine.start();
 
 // Init flatpickr
 flatpickr(".datepicker", {

@@ -1,29 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Header from "../components/Header.astro";
 ---
 <Layout>
   <div
-  x-data="{ page: 'settings', 'loaded': true, 'darkMode': true, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
+  x-data="{ page: 'settings', darkMode: true, stickyMenu: false, sidebarToggle: false, scrollTop: false }"
   x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));$watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
   :class="{'dark text-bodydark bg-boxdark-2': darkMode === true}"
 >
-  <!-- ===== Preloader Start ===== -->
-  <!-- <include src="./partials/preloader.html"></include> -->
-  <!-- ===== Preloader End ===== -->
-
-  <!-- ===== Page Wrapper Start ===== -->
   <div class="flex h-screen overflow-hidden">
-    <!-- ===== Sidebar Start ===== -->
-    <include src="./partials/sidebar.html"></include>
-    <!-- ===== Sidebar End ===== -->
+    <Sidebar />
 
-    <!-- ===== Content Area Start ===== -->
     <div
       class="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden"
     >
-      <!-- ===== Header Start ===== -->
-      <include src="./partials/header.html" />
-      <!-- ===== Header End ===== -->
+      <Header />
 
       <!-- ===== Main Content Start ===== -->
       <main>
@@ -377,7 +369,5 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque posuere fe
   <!-- ===== Page Wrapper End ===== -->
 </div>
 </Layout>
-<script>
-  import * as comp from "../components/js/index.js"
-</script>
+
 

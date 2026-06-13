@@ -20,9 +20,9 @@ const {id} = Astro.props
         >
             <p> hallo ´ß</p>
 
-            <p x-show="opened">-</p>
-            <p x-show="!opened">+</p>
-            <p x-show=`${children.length} === 0`>:</p>
+            <p x-show="opened" x-cloak>-</p>
+            <p x-show="!opened" x-cloak>+</p>
+            <p x-show=`${children.length} === 0` x-cloak>:</p>
             <p x-text="node.name"></p>
             <p x-text="opened"></p>
         </div>

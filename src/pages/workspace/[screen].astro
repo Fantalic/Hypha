@@ -22,7 +22,7 @@ const rootNode={
 
 {
     screen === 'tree' && (
-        <TreeNode x-show="screen==='tree'" client:load node={rootNode}/>
+        <TreeNode x-show="screen==='tree'" x-cloak client:load node={rootNode}/>
     )
 }
 {

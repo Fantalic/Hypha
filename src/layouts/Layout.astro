@@ -1,4 +1,5 @@
 ---
+const serverStart = Date.now();
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -6,17 +7,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <script src="https://cdn.jsdelivr.net/gh/alpine-collective/alpine-magic-helpers@1.2.x/dist/component.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/gh/alpine-collective/alpine-magic-helpers@1.2.x/dist/undo.min.js" defer></script> -->
 
-    <!-- <script src="https://unpkg.com/htmx.org@2.0.3" integrity="sha384-0895/pl2MU10Hqc6jd4RvrthNlDiE9U1tWmX7WRESftEDRosgxNsQG/Ze9YMRzHq" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/htmx-ext-sse@2.2.2/sse.js" defer></script> -->
-
+    <meta name="x-server-start" content={serverStart}>
+    <script is:inline>window.__perfStart = performance.now(); console.log('[perf] HTML start');</script>
 
     <!-- TITLE -->
     <title>HTMX Example</title>
-    <link rel="stylesheet" href="/src/styles/global.css">
-    <link rel="stylesheet" href="/src/styles/start.css">
+    <style>[x-cloak] { display: none !important; }</style>
 </head>
 
 <body>
@@ -26,8 +23,27 @@
 </html>
 <script>
     import Alpine from "alpinejs";
+    import persist from "@alpinejs/persist";
+    import "../components/js/css/satoshi.css";
+    import "../components/js/css/style.css";
     import { stream, streamTrigger } from "../integrations/directives/stream";
 
+    document.addEventListener('alpine:initialized', async () => {
+        const clientMs = (performance.now() - window.__perfStart).toFixed(1);
+        const serverStart = Number(document.querySelector('meta[name="x-server-start"]')?.content);
+        console.log('[perf] Alpine initialized — page interactive ' + clientMs + 'ms (client)');
+        if (serverStart) {
+            try {
+                const res = await fetch('/api/hello?start=' + serverStart);
+                const serverMs = await res.text();
+                console.log('[perf] Full round-trip (request → Alpine ready): ' + serverMs + 'ms');
+            } catch(e) {
+                console.log('[perf] hello ping failed:', e);
+            }
+        }
+    });
+
+    Alpine.plugin(persist);
     Alpine.directive('hx-stream',stream)
     Alpine.directive('hx-stream-trigger', streamTrigger)
 </script>

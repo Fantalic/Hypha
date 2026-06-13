@@ -30,11 +30,11 @@
                     @htmx:response-end="()=>{loading = false}"
                 >
                 </div>
-                <tbody x-show="!loading" id="table-content" class="bg-white"  >
+                <tbody x-show="!loading" x-cloak id="table-content" class="bg-white"  >
 
                 </tbody>
             </table>
-            <div x-show="loading"> loading...</div>
+            <div x-show="loading" x-cloak> loading...</div>
         </div>
     </div>
 </div>

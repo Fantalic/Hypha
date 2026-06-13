@@ -31,17 +31,17 @@ const node = getNode(id)
                 `}
             >
 
-                <div x-show="loading"
+                <div x-show="loading" x-cloak
                     class="flex items-center justify-center bg-white dark:bg-black"
                 >
                     <div
                         class="animate-spin rounded-full border-4 border-solid border-primary border-t-transparent"
                     ></div>
                 </div>
-                <div class="flex  " x-show="!loading">
-                    <p x-show="hasChildren &&opened">-</p>
-                    <p x-show="hasChildren && !opened" >+</p>
-                    <p x-show="!hasChildren" >:</p>
+                <div class="flex  " x-show="!loading" x-cloak>
+                    <p x-show="hasChildren &&opened" x-cloak>-</p>
+                    <p x-show="hasChildren && !opened" x-cloak >+</p>
+                    <p x-show="!hasChildren" x-cloak >:</p>
                 </div>
                 <p class="ml-2">{ node.name}</p>
                 <!-- <p class="pl-2" x-text="'lvl:'+lvl"></p> -->
@@ -73,7 +73,7 @@ const node = getNode(id)
         </div>
     </div>
     <div
-        x-show="opened"
+        x-show="opened" x-cloak
         id={`tree-node-children-${node.id}`}
     ></div>
 <!-- <template x-if="opened">
