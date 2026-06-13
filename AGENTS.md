@@ -10,7 +10,7 @@
 - Timestamped by date
 
 ## Project Context
-This is an Astro-based micro web apps workspace. See `THIS_IS_A_ASTRO_WEB_APP.txt` for the long-term vision.
+This is **Hypha** — an Astro-based micro web apps workspace. See `THIS_IS_A_ASTRO_WEB_APP.txt` for the long-term vision.
 
 ## Code Conventions
 - Avoid adding comments to code unless necessary

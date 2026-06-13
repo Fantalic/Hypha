@@ -1,12 +1,13 @@
 VORZEIGE PROJEKT FÜR WEB APP MIT ASTRO 
+(now named "Hypha")
 
-===> ZUKUNFTS PLÄNE
+===&gt; ZUKUNFTS PLÄNE
 - verbinddung mit local aws cloud hosting  multiple apps ( maybe also c++ game or something)
 - eigenes system syntax für  CLOUD - UI communication . Beispiel:  erstellen einer Datei in der syntax verbindet 
    microservice (oder complexer)  mit der UI. 
    Das heißt keine komplexe API programmierung nötig. nur  definitionen der Schnittstellen ( wie ein libary dll header datei) 
 
-- Nutzen verschiedener (ilands ). Zeige neues Web app Konzept mit AStro:  micro web apps  in islands mit verschiedenen js-Frameworks 
-  viele kleine Apps (zb auf jeder page) anstatt große Komplexe app. 
+- Nutzen verschiedener (islands ). Zeige neues Web app Konzept mit Astro:  micro web apps  in islands mit verschiedenen js-Frameworks 
+   viele kleine Apps (zb auf jeder page) anstatt große Komplexe app. 
 
 - 
