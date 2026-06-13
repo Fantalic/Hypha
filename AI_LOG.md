@@ -20,3 +20,11 @@
   - Replaced inline header HTML with `<Header />`
   - **Result:** index.astro reduced from ~2200 lines → ~1046 lines (-1155 lines, +4)
   - **Build verified:** `npm run build` succeeds
+
+### Step 3: Extract Stats Cards into Preact Island
+- **Task:** The 4 stats cards ($3.456K, $45,2K, 2.450, 3.456) were inline HTML in index.astro with duplicated SVG icons and Tailwind classes
+- **Done:**
+  - Created `src/components/preact/StatsCards.tsx` — Preact island component rendering 4 cards from a data array with conditional up/down arrow SVGs
+  - Added import and replaced inline HTML (~238 lines) with `<StatsCards client:load />`
+  - **Result:** index.astro reduced from 1049 lines → 811 lines (-238 lines)
+  - **Build verified:** `npm run build` succeeds (StatsCards chunk: 7.51 kB client bundle)
