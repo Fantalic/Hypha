@@ -71,6 +71,11 @@ export function initMotherApp(Alpine: AlpineType) {
       localStorage.setItem('darkMode', JSON.stringify(val));
     }
   });
+
+  /* FUTURE: Alpine slot helpers — bridge.slot.onChange('name', html => {
+       Alpine.store('mother')['slot:name'] = html;
+     }) enables Alpine x-text="$store.mother['slot:name']" bindings
+     for dynamic slot content in Alpine templates. */
 }
 
 export function motherEmit(event: string, data?: any) {

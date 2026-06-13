@@ -3,12 +3,13 @@ import Layout from "@layouts/Layout.astro"
 import PreactCounter from "@components/mother-islands/PreactCounter.tsx"
 import VueCounter from "@components/mother-islands/VueCounter.vue"
 import EventLog from "@components/mother-islands/EventLog.vue"
+import SplitScreenWrapper from "@components/SplitScreenWrapper.astro"
 ---
 
 <Layout title="Mother App Test">
   <div
     x-data
-    class="max-w-3xl mx-auto p-8 space-y-6"
+    class="max-w-4xl mx-auto p-8 space-y-6"
   >
     <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Mother App — Island Communication Test</h1>
 
@@ -50,5 +51,18 @@ import EventLog from "@components/mother-islands/EventLog.vue"
     </div>
 
     <EventLog client:load />
+
+    <h2 class="text-xl font-bold text-gray-800 dark:text-white pt-4">SplitScreen with Cross-Framework Slots</h2>
+
+    <SplitScreenWrapper xl={30}>
+      <div slot="left" class="p-4">
+        <h3 class="text-lg font-semibold mb-2">Left Panel (Preact)</h3>
+        <PreactCounter client:load />
+      </div>
+      <div slot="right" class="p-4">
+        <h3 class="text-lg font-semibold mb-2">Right Panel (Vue)</h3>
+        <VueCounter client:load />
+      </div>
+    </SplitScreenWrapper>
   </div>
 </Layout>

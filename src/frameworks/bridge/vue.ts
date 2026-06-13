@@ -28,3 +28,12 @@ export function useMotherOn(event: string, fn: (data: any) => void) {
   onMounted(() => { unsub = bridge.on(event, fn); });
   onUnmounted(() => unsub?.());
 }
+
+export function useSlot(name: string): Ref<string> {
+  return useMotherState<string>(`__slot:${name}`);
+}
+
+/* FUTURE: useSlotComponent(name) — retrieves a component factory registered
+   via bridge.slot.setComponent(name, factory). Returns a defineComponent
+   that dynamically renders the registered framework component instead of
+   raw HTML strings. */

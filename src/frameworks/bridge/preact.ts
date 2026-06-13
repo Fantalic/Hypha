@@ -31,3 +31,11 @@ export function useMotherOn(event: string, fn: (data: any) => void) {
     return () => unsub();
   }, [event, fn]);
 }
+
+export function useSlot(name: string): [string, (html: string) => void] {
+  return useMotherState<string>(`__slot:${name}`);
+}
+
+/* FUTURE: useSlotComponent(name) — returns the component factory stored
+   via bridge.slot.setComponent(name, factory). Returns a Preact component
+   type or null for dynamic component-level slot content. */

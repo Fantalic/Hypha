@@ -35,6 +35,23 @@ const bridge: MotherBridge = {
     eventSubs[event].add(fn);
     return () => eventSubs[event]?.delete(fn);
   },
+
+  slot: {
+    set(name: string, html: string): void {
+      this.setState(`__slot:${name}`, html);
+    },
+    get(name: string): string | undefined {
+      return this.getState<string | undefined>(`__slot:${name}`);
+    },
+    onChange(name: string, fn: Listener): Unsubscribe {
+      return this.subscribe(`__slot:${name}`, fn);
+    },
+    /* FUTURE: setComponent(name, factory) will store a component factory
+       and emit 'slot:component:change' events so framework-specific
+       consumers (vue.ts, preact.ts) can dynamically mount the registered
+       component. This slot object will gain getComponent(name) and
+       onComponentChange(name, fn) counterparts. */
+  },
 };
 
 if (typeof window !== 'undefined') {

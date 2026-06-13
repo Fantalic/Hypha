@@ -1,0 +1,14 @@
+---
+import VueSplitScreen from '@shared/components/SplitScreen.vue';
+
+export interface Props {
+  xl?: number;
+}
+
+const { xl } = Astro.props;
+
+const leftHTML = await Astro.slots.render('left');
+const rightHTML = await Astro.slots.render('right');
+---
+
+<VueSplitScreen leftHTML={leftHTML} rightHTML={rightHTML} xl={xl} client:load />
