@@ -6,18 +6,17 @@ import Table2 from '../components/Table2.astro'
 <Layout title="vue-tailwind-admin-dashboard-main">
   <div
     id="page-body"
-    x-data="{ page: 'ecommerce', darkMode: true, stickyMenu: false, sidebarToggle: false, scrollTop: false }"
-    x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));$watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
-    :class="{'dark text-bodydark bg-boxdark-2': darkMode === true}"
+    x-data="{ page: 'ecommerce' }"
+    :class="{'dark text-bodydark bg-boxdark-2': $store.mother.darkMode === true}"
 >
 
     <!-- ===== Page Wrapper Start ===== -->
     <div class="flex h-screen overflow-hidden">
       <!-- ===== Sidebar Start ===== -->
       <aside
-        :class="sidebarToggle ? 'translate-x-0' : '-translate-x-full'"
+        :class="$store.mother.sidebarToggle ? 'translate-x-0' : '-translate-x-full'"
         class="absolute left-0 top-0 z-9999 flex h-screen w-72.5 flex-col overflow-y-hidden bg-black duration-300 ease-linear dark:bg-boxdark lg:static lg:translate-x-0"
-        @click.outside="sidebarToggle = false"
+        @click.outside="$store.mother.sidebarToggle = false"
       >
         <!-- SIDEBAR HEADER -->
         <div class="flex items-center justify-between gap-2 px-6 py-5.5 lg:py-6.5">
@@ -27,7 +26,7 @@ import Table2 from '../components/Table2.astro'
 
           <button
             class="block lg:hidden"
-            @click.stop="sidebarToggle = !sidebarToggle"
+            @click.stop="$store.mother.sidebarToggle = !$store.mother.sidebarToggle"
           >
             <svg
               class="fill-current"
@@ -629,31 +628,31 @@ import Table2 from '../components/Table2.astro'
               <!-- Hamburger Toggle BTN -->
               <button
                 class="z-99999 block rounded-sm border border-stroke bg-white p-1.5 shadow-sm dark:border-strokedark dark:bg-boxdark lg:hidden"
-                @click.stop="sidebarToggle = !sidebarToggle"
+                @click.stop="$store.mother.sidebarToggle = !$store.mother.sidebarToggle"
               >
                 <span class="relative block h-5.5 w-5.5 cursor-pointer">
                   <span class="du-block absolute right-0 h-full w-full">
                     <span
                       class="relative left-0 top-0 my-1 block h-0.5 w-0 rounded-sm bg-black delay-[0] duration-200 ease-in-out dark:bg-white"
-                      :class="{ '!w-full delay-300': !sidebarToggle }"
+                      :class="{ '!w-full delay-300': !$store.mother.sidebarToggle }"
                     ></span>
                     <span
                       class="relative left-0 top-0 my-1 block h-0.5 w-0 rounded-sm bg-black delay-150 duration-200 ease-in-out dark:bg-white"
-                      :class="{ '!w-full delay-400': !sidebarToggle }"
+                      :class="{ '!w-full delay-400': !$store.mother.sidebarToggle }"
                     ></span>
                     <span
                       class="relative left-0 top-0 my-1 block h-0.5 w-0 rounded-sm bg-black delay-200 duration-200 ease-in-out dark:bg-white"
-                      :class="{ '!w-full delay-500': !sidebarToggle }"
+                      :class="{ '!w-full delay-500': !$store.mother.sidebarToggle }"
                     ></span>
                   </span>
                   <span class="du-block absolute right-0 h-full w-full rotate-45">
                     <span
                       class="absolute left-2.5 top-0 block h-full w-0.5 rounded-sm bg-black delay-300 duration-200 ease-in-out dark:bg-white"
-                      :class="{ '!h-0 delay-[0]': !sidebarToggle }"
+                      :class="{ '!h-0 delay-[0]': !$store.mother.sidebarToggle }"
                     ></span>
                     <span
                       class="delay-400 absolute left-0 top-2.5 block h-0.5 w-full rounded-sm bg-black duration-200 ease-in-out dark:bg-white"
-                      :class="{ '!h-0 dealy-200': !sidebarToggle }"
+                      :class="{ '!h-0 dealy-200': !$store.mother.sidebarToggle }"
                     ></span>
                   </span>
                 </span>
@@ -704,17 +703,17 @@ import Table2 from '../components/Table2.astro'
                 <li>
                   <!-- Dark Mode Toggler -->
                   <label
-                    :class="darkMode ? 'bg-primary' : 'bg-stroke'"
+                    :class="$store.mother.darkMode ? 'bg-primary' : 'bg-stroke'"
                     class="relative m-0 block h-7.5 w-14 rounded-full"
                   >
                     <input
                       type="checkbox"
-                      :value="darkMode"
-                      @change="darkMode = !darkMode"
+                      :value="$store.mother.darkMode"
+                      @change="$store.mother.darkMode = !$store.mother.darkMode"
                       class="absolute top-0 z-50 m-0 h-full w-full cursor-pointer opacity-0"
                     />
                     <span
-                      :class="darkMode && '!right-1 !translate-x-full'"
+                      :class="$store.mother.darkMode && '!right-1 !translate-x-full'"
                       class="absolute left-1 top-1/2 flex h-6 w-6 -translate-y-1/2 translate-x-0 items-center justify-center rounded-full bg-white shadow-switcher duration-75 ease-linear"
                     >
                       <span class="dark:hidden">

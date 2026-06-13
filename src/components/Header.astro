@@ -7,31 +7,31 @@
     <div class="flex items-center gap-2 sm:gap-4 lg:hidden">
       <button
         class="z-99999 block rounded-sm border border-stroke bg-white p-1.5 shadow-sm dark:border-strokedark dark:bg-boxdark lg:hidden"
-        @click.stop="sidebarToggle = !sidebarToggle"
+        @click.stop="$store.mother.sidebarToggle = !$store.mother.sidebarToggle"
       >
         <span class="relative block h-5.5 w-5.5 cursor-pointer">
           <span class="du-block absolute right-0 h-full w-full">
             <span
               class="relative left-0 top-0 my-1 block h-0.5 w-0 rounded-sm bg-black delay-[0] duration-200 ease-in-out dark:bg-white"
-              :class="{ '!w-full delay-300': !sidebarToggle }"
+              :class="{ '!w-full delay-300': !$store.mother.sidebarToggle }"
             ></span>
             <span
               class="relative left-0 top-0 my-1 block h-0.5 w-0 rounded-sm bg-black delay-150 duration-200 ease-in-out dark:bg-white"
-              :class="{ '!w-full delay-400': !sidebarToggle }"
+              :class="{ '!w-full delay-400': !$store.mother.sidebarToggle }"
             ></span>
             <span
               class="relative left-0 top-0 my-1 block h-0.5 w-0 rounded-sm bg-black delay-200 duration-200 ease-in-out dark:bg-white"
-              :class="{ '!w-full delay-500': !sidebarToggle }"
+              :class="{ '!w-full delay-500': !$store.mother.sidebarToggle }"
             ></span>
           </span>
           <span class="du-block absolute right-0 h-full w-full rotate-45">
             <span
               class="absolute left-2.5 top-0 block h-full w-0.5 rounded-sm bg-black delay-300 duration-200 ease-in-out dark:bg-white"
-              :class="{ '!h-0 delay-[0]': !sidebarToggle }"
+              :class="{ '!h-0 delay-[0]': !$store.mother.sidebarToggle }"
             ></span>
             <span
               class="delay-400 absolute left-0 top-2.5 block h-0.5 w-full rounded-sm bg-black duration-200 ease-in-out dark:bg-white"
-              :class="{ '!h-0 dealy-200': !sidebarToggle }"
+              :class="{ '!h-0 dealy-200': !$store.mother.sidebarToggle }"
             ></span>
           </span>
         </span>
@@ -80,17 +80,17 @@
       <ul class="flex items-center gap-2 2xsm:gap-4">
         <li>
           <label
-            :class="darkMode ? 'bg-primary' : 'bg-stroke'"
+            :class="$store.mother.darkMode ? 'bg-primary' : 'bg-stroke'"
             class="relative m-0 block h-7.5 w-14 rounded-full"
           >
             <input
               type="checkbox"
-              :value="darkMode"
-              @change="darkMode = !darkMode"
+              :value="$store.mother.darkMode"
+              @change="$store.mother.darkMode = !$store.mother.darkMode"
               class="absolute top-0 z-50 m-0 h-full w-full cursor-pointer opacity-0"
             />
             <span
-              :class="darkMode && '!right-1 !translate-x-full'"
+              :class="$store.mother.darkMode && '!right-1 !translate-x-full'"
               class="absolute left-1 top-1/2 flex h-6 w-6 -translate-y-1/2 translate-x-0 items-center justify-center rounded-full bg-white shadow-switcher duration-75 ease-linear"
             >
               <span class="dark:hidden">

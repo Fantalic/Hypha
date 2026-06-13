@@ -81,3 +81,11 @@ Project now has a clean foundation with Vue app integration:
 - Vue app system established — apps live in `src/vue-apps/`, independently developable
 - pizza-maker integrated as first vue-app at `/pizza-maker`
 - Build compiles successfully
+
+### Phase 4: Mother App Layout State — Step 1 ✅
+- **Goal:** Move page layout state (`sidebarToggle`, `darkMode`) from per-page `x-data` into `$store.mother.*`
+- **Done:**
+  - `sidebarToggle` and `darkMode` added to mother store in `src/mother/alpine.ts` with localStorage persistence
+  - `Sidebar.astro` and `Header.astro` components read from `$store.mother.*`
+  - All 6 pages (index, pizza-maker, profile, settings, signin, signup) updated — old `x-data`/`x-init` patterns removed
+  - Build verified: `npm run build` succeeds

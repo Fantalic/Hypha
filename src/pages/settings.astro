@@ -5,9 +5,8 @@ import Header from "../components/Header.astro";
 ---
 <Layout>
   <div
-  x-data="{ page: 'settings', darkMode: true, stickyMenu: false, sidebarToggle: false, scrollTop: false }"
-  x-init="darkMode = JSON.parse(localStorage.getItem('darkMode'));$watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
-  :class="{'dark text-bodydark bg-boxdark-2': darkMode === true}"
+  x-data="{ page: 'settings' }"
+  :class="{'dark text-bodydark bg-boxdark-2': $store.mother.darkMode === true}"
 >
   <div class="flex h-screen overflow-hidden">
     <Sidebar />
