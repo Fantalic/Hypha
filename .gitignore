@@ -23,5 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-public
-tailadmin-free-tailwind-dashboard-template-main
+# template sources (extracted into src/)
+# tailadmin-free-tailwind-dashboard-template-main (deleted)
+# vue-tailwind-admin-dashboard-main (deleted)
