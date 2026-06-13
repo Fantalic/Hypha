@@ -61,9 +61,23 @@ Clean up the chaotic prototype and prepare the project for the planned micro web
 - `src/client-side/` — analyzed, confirmed completely unused (no imports, broken `~` alias), deleted
 - Build verified: `npx astro build` succeeds after cleanup
 
+### Phase 3: Vue App Integration System ✅
+- Created `src/vue-apps/` architecture: each app gets its own directory with standalone dev capability
+- Created `scripts/vue-dev.mjs` — `npm run vue:dev <app>` runs Vite for an app independently
+- Configured path aliases (`@pizza`, `@shared`) for clean imports
+- Migrated existing Vue components from `src/components/vue/` → `src/vue-apps/shared/components/`
+- Integrated pizza-maker as first vue-app:
+  - Source copied and flattened into `src/vue-apps/pizza-maker/`
+  - `@/` imports converted to `@pizza/` (standalone Vite config has both aliases)
+  - Router auto-detects hash mode for Astro, history mode for standalone
+  - `AstroWrapper.vue` handles Pinia + Router + Bootstrap setup for island mode
+  - Accessible at `/pizza-maker` in Astro
+- Build verified: `npx astro build` succeeds
+
 ### Current State
-Project now has a clean foundation:
+Project now has a clean foundation with Vue app integration:
 - Templates deleted, assets migrated to `public/` and `src/components/js/`
 - Dead `client-side/` code removed
+- Vue app system established — apps live in `src/vue-apps/`, independently developable
+- pizza-maker integrated as first vue-app at `/pizza-maker`
 - Build compiles successfully
-- Ready for micro web apps development

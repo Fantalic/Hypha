@@ -22,3 +22,20 @@
 ### 5. Profile Page — Made Our Own
 - **Task:** Take profile page design, remove creator content, keep design, integrate legally
 - **Done:** Replaced "Danish Heilium" / "Ui/Ux Designer" with "Fantalic" / "Developer", replaced lorem ipsum with project-relevant description, removed social media follow section (unused placeholder). Design and layout preserved.
+
+## 2026-06-13
+
+### 6. Vue App Integration System
+- **Task:** Design and implement a Vue app integration system where Vue components/SPAs can be hosted by Astro as islands, with independent dev capability
+- **Done:**
+  - Created `VUE_APP_PLAN.md` with full architecture documentation
+  - Created `src/vue-apps/` system: `shared/components/`, `shared/composables/`, `shared/utils/`
+  - Created `scripts/vue-dev.mjs` — standalone dev launcher for any vue-app
+  - Added `vue:dev` script to `package.json`
+  - Configured path aliases (`@pizza`, `@shared`) in `astro.config.mjs` and `tsconfig.json`
+  - Migrated existing Vue components (`Counter`, `Slot`, `SplitScreen`) → `src/vue-apps/shared/components/`
+  - Integrated pizza-maker as first vue-app: copied source, converted `@/` → `@pizza/`, created `AstroWrapper.vue` with Pinia+Router+Bootstrap setup
+  - Created `src/pages/pizza-maker.astro` island page with `client:only="vue"`
+  - Router auto-detects hash/history mode based on `PUBLIC_ASTRO` env
+  - Both dev modes verified: `npm run vue:dev pizza-maker` and `npm run dev`
+  - Installed dependencies: `pinia`, `vue-router@4`, `bootstrap@5`, `sass-embedded`

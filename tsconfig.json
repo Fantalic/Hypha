@@ -2,6 +2,11 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "preact"
+    "jsxImportSource": "preact",
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["src/vue-apps/shared/*"],
+      "@pizza/*": ["src/vue-apps/pizza-maker/*"]
+    }
   }
 }

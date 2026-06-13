@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Layout.astro"
+import PizzaMakerApp from "../vue-apps/pizza-maker/AstroWrapper.vue"
+---
+<Layout title="Pizza Maker">
+  <main class="min-h-screen">
+    <PizzaMakerApp client:only="vue" />
+  </main>
+</Layout>

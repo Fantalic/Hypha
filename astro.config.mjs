@@ -1,4 +1,5 @@
 // @ts-check
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import alpinejs from '@astrojs/alpinejs';
@@ -21,6 +22,17 @@ export default defineConfig({
       // devtools: true,
     })
   ],
+  vite: {
+    resolve: {
+      alias: {
+        '@pizza': fileURLToPath(new URL('./src/vue-apps/pizza-maker', import.meta.url)),
+        '@shared': fileURLToPath(new URL('./src/vue-apps/shared', import.meta.url)),
+      },
+    },
+    define: {
+      'import.meta.env.PUBLIC_ASTRO': JSON.stringify(true),
+    },
+  },
   server: {
     port: 5555, // Fallback auf Port 4321
     host: true // Hört auf allen Interfaces
