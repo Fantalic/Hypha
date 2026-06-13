@@ -18,3 +18,7 @@
 - **Task:** Check the project organization and remove unused code
 - **Done:** Analyzed `src/client-side/` — confirmed entirely dead (no external imports, broken internal imports). Deleted the whole directory.
 - **Build verified:** Project builds and runs successfully after cleanup.
+
+### 5. Profile Page — Made Our Own
+- **Task:** Take profile page design, remove creator content, keep design, integrate legally
+- **Done:** Replaced "Danish Heilium" / "Ui/Ux Designer" with "Fantalic" / "Developer", replaced lorem ipsum with project-relevant description, removed social media follow section (unused placeholder). Design and layout preserved.
