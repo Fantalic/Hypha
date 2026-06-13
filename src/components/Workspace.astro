@@ -1,7 +1,6 @@
 ---
 
 ---
-
 <!-- <div hx-target="this" hx-ext="alpinhxe-morph" -swap="morph">
     <div x-data="{ count: 0, replaced: false,
                    message: 'Change me, then press the button!' }">
@@ -14,7 +13,6 @@
         </button>
     </div>
 </div> -->
-
 <div
     class="h-full w-full flex flex-row  "
     x-init="$nextTick(() => { show=true })"
@@ -26,20 +24,25 @@
             id="'splitscreen'+idx"
             :class="`screen-${idx+1}`"
         >
-            <div
+
+            <template x-if="screen==='tree'">
+                <div> TREE HERE</div>
+            </template>
+
+            <!-- <div
                 x-bind:hx-get="'/workspace/'+screen"
                 hx-swap="innerHTML"
                 x-bind:hx-trigger="'load'"
             >
                 Hallo
-            </div>
+            </div> -->
+
         </div>
     </template>
 </div>
 <script  is:inline>
     function init(){
         console.log("init data")
-
     }
     Alpine.data("context", () => ({
         initialized: false,

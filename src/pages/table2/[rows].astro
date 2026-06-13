@@ -1,0 +1,28 @@
+---
+import TableTreeNode from "../../components/TableTreeNode.astro";
+import { createRandomChildren, getNode } from "../../fakeDB";
+const params = Astro.url.searchParams;
+
+// Retrieve specific parameters
+const lvl= parseInt(params.get('lvl') || "0");
+const id = params.get('id') || "root"
+const open = params.get('open') === "true" || false
+
+console.log("ROWS")
+console.log(params)
+
+const nodeid = id
+const node = getNode(nodeid)
+const children = node.children.length > 0 ? node.children : createRandomChildren(nodeid,100)
+---
+<div>count: {node.children.length}</div>
+<div>
+{
+    open && children.map((child,idx)=>()=>(
+        <>
+            <TableTreeNode id={child.id} lvl={lvl} opened={false}  ></TableTreeNode>
+        </>
+    ))
+}
+</div>
+

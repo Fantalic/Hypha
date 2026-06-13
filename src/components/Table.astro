@@ -1,32 +1,15 @@
----
-// const { nodeitem } = Astro.props;
-// `()=> {nodeitem: ${JSON.stringify(nodeitem) }}`
----
-
-<!-- <div hx-target="this" hx-ext="alpinhxe-morph" -swap="morph">
-    <div x-data="{ count: 0, replaced: false,
-                   message: 'Change me, then press the button!' }">
-        <input type="text" x-model="message">
-        <div x-text="count"></div>
-        <button x-bind:style="replaced && {'backgroundColor': '#fecaca'}"
-                x-on:click="replaced = true; count++"
-                hx-get="/swap">
-          Morph
-        </button>
-    </div>
-</div> -->
 <div
     class="flex flex-col"
-    hx-target="#table-content"
-    hx-ext="alpinhxe-morph"
-    -swap="morph"
 >
     <div
-        class=" overflow-x-auto "
+        id="table"
+        class="overflow-y-auto "
         x-data="context"
-        @tree-on-select.window="onSelect"
+        x-init="init()"
     >
-        <div class="align-middle inline-block min-w-full shadow overflow-hidden sm:rounded-lg border-b border-gray-200">
+        <div
+            class="align-middle inline-block min-w-full shadow overflow-hidden sm:rounded-lg border-b border-gray-200"
+        >
             <table class="min-w-full" id="data-container" >
                 <thead>
                     <tr>
@@ -37,19 +20,42 @@
                         <th class="px-6 py-3 border-b border-gray-200 bg-gray-50"></th>
                     </tr>
                 </thead>
-
-                <button
-                    hx-get="/table/children?id=1"
-                >LOAD</button>
-                <tbody id="table-content" class="bg-white"  >
+                <div
+                    hx-target="#table-content"
+                    hx-ext="alpinhxe-morph"
+                    hx-swap="morph"
+                    x-bind:hx-get="'/table/children?of=1'"
+                    x-bind:hx-trigger="'on-select-node from:body'"
+                    x-bind:@htmx:request-start="()=>{console.log('HALLO ? ')}"
+                    @htmx:response-end="()=>{loading = false}"
+                >
+                </div>
+                <tbody x-show="!loading" id="table-content" class="bg-white"  >
 
                 </tbody>
             </table>
+            <div x-show="loading"> loading...</div>
         </div>
     </div>
 </div>
-<script is:inline  >
+<script>
+	import Alpine from 'alpinejs';
 
+    //NOTE: this initializes  alpine directes !
+    //Alpine.initTree
+
+    Alpine.data('context',()=>({
+        loading:false,
+        test:"hallo",
+        init(){
+            this.$el.addEventListener('htmx:beforeRequest',()=>this.$data.loading = true)
+            this.$el.addEventListener('htmx:afterRequest',()=>this.$data.loading = false)
+        }
+    }))
+
+    // how can I change $data here ?
+
+    console.log("TABLE")
     // Alpine.morph(el, newHtml, {
     //     updating(el, toEl, childrenOnly, skip) {
     //         console.log(".....")
@@ -82,18 +88,5 @@
 
     //     lookahead: true, // Default: false
     // })
-    Alpine.data('context',()=>({
-        noditem: {children:[]},
-        // onSelect(e){
-        //     console.log("event ",e )
-        //     context.noditem = e.detail.selectedNode
-        //     AlpineTest.nextTick(()=>{
 
-        //     })
-        // },
-        // updateData(data){
-        //     console.log("RES")
-        //     console.log(data)
-        // }
-    }))
 </script>

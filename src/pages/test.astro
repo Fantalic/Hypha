@@ -1,0 +1,9 @@
+---
+---
+
+<div id="stream-container" hx-ext="sse" sse-connect="/api/updateStream">
+    <div hx-swap="beforeend" hx-target="#stream-container"></div>
+</div>
+<div id="http-stream-container" hx-get="/api/updateStream" hx-trigger="load">
+    <!-- Content will be streamed here -->
+</div>

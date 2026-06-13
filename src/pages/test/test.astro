@@ -1,0 +1,54 @@
+---
+import Layout from "../../layouts/Layout.astro"
+---
+<Layout title="test">
+<main>
+    <div x-data="{opened:false}">
+        TEST STREAM...
+
+        <!-- <div
+            hx-ext="sse"
+            sse-connect="http://localhost:4321/api/updateStream "
+            sse-swap="message"
+            hx-target="#stream-container"
+        >
+            Contents of this box will be updated in real time
+            with every SSE message received from the chatroom.
+        </div> -->
+
+        <div @click="opened=!opened">click me!</div>
+        <div
+            x-hx-stream="http://localhost:4321/api/updateStream "
+            x-hx-stream-trigger="opened"
+        >
+        </div>
+        <div id="stream-container">
+            CONTENT
+            <!-- Content will be streamed here -->
+        </div>
+    </div>
+</main>
+</Layout>
+
+<script>
+
+    document.body.addEventListener('htmx:sseBeforeMessage', function (e) {
+    // do something before the event data is swapped in
+        console.log("before the event data is swapped in")
+    })
+    document.body.addEventListener('htmx:sseClose', function (e) {
+        const reason = e.detail.type
+        switch (reason) {
+            case "nodeMissing":
+                // Parent node is missing and therefore connection was closed
+                console.log(reason)
+            case "nodeReplaced":
+                // Parent node replacement caused closing of connection
+                console.log(reason)
+            case "message":
+                // connection was closed due to reception of message sse-close
+                console.log(reason)
+        }
+    })
+
+</script>

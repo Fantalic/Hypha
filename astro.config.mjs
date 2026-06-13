@@ -21,6 +21,10 @@ export default defineConfig({
       // devtools: true,
     })
   ],
+  server: {
+    port: 5555, // Fallback auf Port 4321
+    host: true // Hört auf allen Interfaces
+  },
   output: 'server',
   adapter: node({
     mode: 'standalone'
