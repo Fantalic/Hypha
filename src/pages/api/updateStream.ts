@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createLogger } from './logger.ts';
 import path from 'path';
-import { getNode } from '../../fakeDB.ts';
+import { getNode } from '@lib/fakeDB.ts';
 
 const PATH ="api/updateStream"
 

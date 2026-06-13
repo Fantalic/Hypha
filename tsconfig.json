@@ -5,8 +5,14 @@
     "jsxImportSource": "preact",
     "baseUrl": ".",
     "paths": {
-      "@shared/*": ["src/vue-apps/shared/*"],
-      "@pizza/*": ["src/vue-apps/pizza-maker/*"]
+      "@components/*": ["src/components/*"],
+      "@frameworks/*": ["src/frameworks/*"],
+      "@layouts/*": ["src/layouts/*"],
+      "@lib/*": ["src/lib/*"],
+      "@pages/*": ["src/pages/*"],
+      "@vendor/*": ["src/vendor/*"],
+      "@pizza/*": ["src/vue-apps/pizza-maker/*"],
+      "@shared/*": ["src/vue-apps/shared/*"]
     }
   }
 }

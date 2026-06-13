@@ -23,16 +23,16 @@ This is an Astro-based micro web apps workspace. See `THIS_IS_A_ASTRO_WEB_APP.tx
 - Only refactor what is understood — verify imports and usage before deleting
 - Keep the user in the loop on decisions
 
-## Mother App Architecture
-- **Alpine.js** runs as the global mother app on every page (initialized in `Layout.astro`)
-- **`src/mother/`** contains the cross-framework communication bridge:
+## Bridge Architecture
+- **Alpine.js** runs as the global app on every page (initialized in `Layout.astro`)
+- **`src/frameworks/bridge/`** contains the cross-framework communication bridge:
   - `bridge.ts` — vanilla JS event bus + reactive store (singleton on `window.__motherBridge`)
   - `alpine.ts` — connects `Alpine.store('mother', ...)` to the bridge
   - `vue.ts` — Vue composables: `useMotherState(key)`, `useMotherEmit()`, `useMotherOn(event, fn)`
   - `preact.ts` — Preact hooks: `useMotherState(key)`, `useMotherEmit()`, `useMotherOn(event, fn)`
 - **Props pattern:** `bridge.setState('key', val)` → all subscribers update reactively
 - **Emits pattern:** `bridge.emit('event', data)` → listeners fire across frameworks
-- Island components in `src/components/mother/` demonstrate cross-framework communication
+- Island components in `src/components/mother-islands/` demonstrate cross-framework communication
 - Test page at `/mother-test` shows Preact + Vue counters sharing state through Alpine
 
 ## Documentation Workflow

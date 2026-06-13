@@ -1,7 +1,7 @@
 ---
-import Layout from "../layouts/Layout.astro"
-import Sidebar from "../components/Sidebar.astro"
-import Header from "../components/Header.astro"
+import Layout from "@layouts/Layout.astro"
+import Sidebar from "@components/astro/Sidebar.astro"
+import Header from "@components/astro/Header.astro"
 ---
 <Layout title="Pizza Maker">
   <div
@@ -26,8 +26,8 @@ import Header from "../components/Header.astro"
 <script>
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import PizzaApp from '../vue-apps/pizza-maker/App.vue'
-import router from '../vue-apps/pizza-maker/router'
+import PizzaApp from '@pizza/App.vue'
+import router from '@pizza/router'
 
 const app = createApp(PizzaApp)
 app.use(createPinia())

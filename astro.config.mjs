@@ -5,9 +5,10 @@ import tailwind from '@astrojs/tailwind';
 import alpinejs from '@astrojs/alpinejs';
 import htmx from 'astro-htmx';
 import node from '@astrojs/node';
-// import app from './src/integrations/client-app';
 import preact from '@astrojs/preact';
 import vue from '@astrojs/vue';
+
+const root = import.meta.url;
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,18 +16,21 @@ export default defineConfig({
     tailwind(), alpinejs(), htmx(),
     preact({
       compat: true,
-      // devtools: true,
-      include: ['**/preact/*', '**/mother/*.tsx'],
+      include: ['**/preact/*', '**/mother-islands/*.tsx'],
     }),
-    vue({
-      // devtools: true,
-    })
+    vue({})
   ],
   vite: {
     resolve: {
       alias: {
-        '@pizza': fileURLToPath(new URL('./src/vue-apps/pizza-maker', import.meta.url)),
-        '@shared': fileURLToPath(new URL('./src/vue-apps/shared', import.meta.url)),
+        '@components': fileURLToPath(new URL('./src/components', root)),
+        '@frameworks': fileURLToPath(new URL('./src/frameworks', root)),
+        '@layouts': fileURLToPath(new URL('./src/layouts', root)),
+        '@lib': fileURLToPath(new URL('./src/lib', root)),
+        '@pages': fileURLToPath(new URL('./src/pages', root)),
+        '@vendor': fileURLToPath(new URL('./src/vendor', root)),
+        '@pizza': fileURLToPath(new URL('./src/vue-apps/pizza-maker', root)),
+        '@shared': fileURLToPath(new URL('./src/vue-apps/shared', root)),
       },
     },
     define: {

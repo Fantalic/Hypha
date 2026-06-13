@@ -24,10 +24,10 @@ const serverStart = Date.now();
 <script>
     import Alpine from "alpinejs";
     import persist from "@alpinejs/persist";
-    import "../components/js/css/satoshi.css";
-    import "../components/js/css/style.css";
-    import { stream, streamTrigger } from "../integrations/directives/stream";
-    import { initMotherApp } from "../mother/alpine";
+    import "@vendor/tailadmin/css/satoshi.css";
+    import "@vendor/tailadmin/css/style.css";
+    import { stream, streamTrigger } from "@frameworks/alpine/directives/stream";
+    import { initMotherApp } from "@frameworks/bridge/alpine";
 
     document.addEventListener('alpine:init', () => {
       initMotherApp(Alpine);

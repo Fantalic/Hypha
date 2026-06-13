@@ -1,0 +1,91 @@
+---
+import { getNode } from "@lib/fakeDB";
+import { generateRandomProducts } from "@lib/utils";
+
+const { id,lvl,opened } = Astro.props;
+const node = getNode(id)
+
+---
+<div
+    x-data={`{
+        opened:${opened},
+        nodeid:'${node.id}',
+        lvl:${lvl},
+        hasChildren:${node.children.length} !== 0,
+        loading:false
+    }`}
+    x-init="init()"
+>
+    <div
+        id=`tree-node-${node.id}`
+        class="grid grid-cols-3 border-b border-stroke dark:border-strokedark sm:grid-cols-6"
+    >
+        <div class=`flex col-span-2`  style={`padding-left:${lvl*34}px`}>
+            <div
+                class=`flex items-center justify-left font-medium text-black dark:text-white `
+                x-on:click={`
+                    opened = !opened;
+                    loading = opened;
+                    opened && $nextTick(()=>$dispatch('on-open-branch-${node.id}',{}));
+                    opened && window.addEventListener('htmx:afterRequest',()=>{loading = false; console.log("the end")})
+                `}
+            >
+
+                <div x-show="loading" x-cloak
+                    class="flex items-center justify-center bg-white dark:bg-black"
+                >
+                    <div
+                        class="animate-spin rounded-full border-4 border-solid border-primary border-t-transparent"
+                    ></div>
+                </div>
+                <div class="flex  " x-show="!loading" x-cloak>
+                    <p x-show="hasChildren &&opened" x-cloak>-</p>
+                    <p x-show="hasChildren && !opened" x-cloak >+</p>
+                    <p x-show="!hasChildren" x-cloak >:</p>
+                </div>
+                <p class="ml-2">{ node.name}</p>
+                <!-- <p class="pl-2" x-text="'lvl:'+lvl"></p> -->
+
+                <div
+                    hx-target={`#tree-node-children-${node.id}`}
+                    hx-ext="alpine-morph"
+                    hx-swap="morph"
+                    x-bind:hx-get={`"/table2/any?id=${node.id}&lvl=${lvl+1}&open=${!opened }"`}
+                    x-bind:hx-trigger={`'on-open-branch-${node.id} from:body'`}
+                ></div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-center p-2.5 xl:p-5">
+            <p class="font-medium text-black dark:text-white">3.5K</p>
+        </div>
+
+        <div class="flex items-center justify-center p-2.5 xl:p-5">
+            <p class="font-medium text-meta-3">$5,768</p>
+        </div>
+
+        <div class="hidden items-center justify-center p-2.5 sm:flex xl:p-5">
+            <p class="font-medium text-black dark:text-white">590</p>
+        </div>
+
+        <div class="hidden items-center justify-center p-2.5 sm:flex xl:p-5">
+            <p class="font-medium text-meta-3  hover:text-meta-5">edit</a>
+        </div>
+    </div>
+    <div
+        x-show="opened" x-cloak
+        id={`tree-node-children-${node.id}`}
+    ></div>
+<!-- <template x-if="opened">
+    <div  id={`tree-node-children-${node.id}`}>
+        <div
+            x-hx-stream=`http://localhost:4321/api/updateStream?id=${node.id}&lvl=${parseInt(lvl)+1}`
+            x-hx-stream-trigger="opened"
+        >
+        </div>
+    </div>
+</template> -->
+
+
+</div>
+

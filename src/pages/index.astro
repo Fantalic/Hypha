@@ -1,9 +1,9 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import Sidebar from '../components/Sidebar.astro'
-import Header from '../components/Header.astro'
-import Table2 from '../components/Table2.astro'
-import StatsCards from '../components/preact/StatsCards.tsx'
+import Layout from '@layouts/Layout.astro'
+import Sidebar from '@components/astro/Sidebar.astro'
+import Header from '@components/astro/Header.astro'
+import Table2 from '@components/astro/Table2.astro'
+import StatsCards from '@components/preact/StatsCards.tsx'
 ---
 
 <Layout title="vue-tailwind-admin-dashboard-main">
@@ -807,5 +807,5 @@ import StatsCards from '../components/preact/StatsCards.tsx'
 </div>
 </Layout>
 <script>
-  import * as comp from "../components/js/index.js"
+  import * as comp from "@vendor/tailadmin/index.js"
 </script>
