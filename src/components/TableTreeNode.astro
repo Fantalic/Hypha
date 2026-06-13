@@ -89,13 +89,3 @@ const node = getNode(id)
 
 </div>
 
-
-<script>
-import Alpine from "alpinejs"
-
-function init(){
-        console.log("INIT LISTENERS")
-        this.$el.addEventListener('htmx:beforeRequest',()=>this.$data.loading = true)
-        this.$el.addEventListener('htmx:afterRequest',()=>this.$data.loading = false)
-    }
-</script>
